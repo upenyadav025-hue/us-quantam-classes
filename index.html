@@ -40,13 +40,14 @@ button{background:#174d87;color:white;border:0;border-radius:7px}
 <input id="password" type="password" placeholder="Password">
 <button id="register">Create Account</button>
 <button id="login">Student Login</button>
+  <button id="forgot">Forgot Password?</button>
 <button id="logout" class="secondary">Logout</button>
 <p id="message">Please login or create an account.</p>
 </section>
 </main>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import {getAuth,createUserWithEmailAndPassword,SendPasswordResetEmail,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 const firebaseConfig = {
 apiKey: "AIzaSyC0feg5Y7ayF_FjyKephCUH5TODQmbk2B4",
@@ -67,7 +68,15 @@ email:document.getElementById("email").value.trim(),
 password:document.getElementById("password").value
 };
 }
-
+document.getElementById("forgot").onclick=async()=>{
+const {email}=values();
+try{
+await sendPasswordResetEmail(auth,email);
+message.textContent="Password reset link sent to your email.";
+}catch(e){
+message.textContent=e.message;
+}
+};
 document.getElementById("register").onclick=async()=>{
 const {email,password}=values();
 try{
