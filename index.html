@@ -44,7 +44,19 @@ button{background:#174d87;color:white;border:0;border-radius:7px}
 <button id="logout" class="secondary">Logout</button>
 <p id="message">Please login or create an account.</p>
 </section>
+  <section class="card" id="dashboard" style="display:none;">
+<h2>Student Dashboard</h2>
+<p>Welcome to US QUANTAM CLASSES!</p>
+
+<button>My Profile</button>
+<button>Study Materials</button>
+<button>Class Notices</button>
+<button>Test Results</button>
+<button>Attendance</button>
+<button>Contact Faculty</button>
+</section>
 </main>
+  
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
@@ -99,6 +111,12 @@ catch(e){message.textContent=e.message;}
 };
 
 onAuthStateChanged(auth,user=>{
+  const dashboard = document.getElementById("dashboard");
+if(user){
+  dashboard.style.display = "block";
+} else {
+  dashboard.style.display = "none";
+}
 if(user)message.textContent="Logged in: "+user.email;
 });
 </script>
