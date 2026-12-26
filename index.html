@@ -64,8 +64,8 @@ import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPa
 const firebaseConfig = {
 apiKey: "AIzaSyC0feg5Y7ayF_FjyKephCUH5TODQmbk2B4",
 authDomain: "us-quantam-classes.firebaseapp.com",
-projectId: "us-quantam-classes,
-storageBucket: "us-quantam-firebasestorage. app",
+projectId: "us-quantam-classes",
+
 messagingSenderId: "341403158722",
 appId: "1:341403158722:web:28719294f59e802f19135b",
 };
@@ -112,12 +112,14 @@ catch(e){message.textContent=e.message;}
 
 onAuthStateChanged(auth,user=>{
   const dashboard = document.getElementById("dashboard");
-if(user){
-  dashboard.style.display = "block";
-} else {
-  dashboard.style.display = "none";
-}
-if(user)message.textContent="Logged in: "+user.email;
+
+  if (dashboard) {
+    dashboard.style.display = user ? "block" : "none";
+  }
+
+  if(user) {
+    message.textContent = "Logged in: " + user.email;
+  }
 });
 </script>
 </body>
