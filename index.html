@@ -81,6 +81,7 @@ const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const message=document.getElementById("message");
   const myProfile = document.getElementById("myProfile");
+  console.log("My Profile button found:", myProfile);
   myProfile.onclick = () => {
   document.getElementById("profileName").textContent =
     "Student Name: " + document.getElementById("studentName").value;
