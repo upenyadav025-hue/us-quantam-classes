@@ -91,8 +91,26 @@ message.textContent=e.message;
 };
 document.getElementById("register").onclick=async()=>{
 const {email,password}=values();
+  const studentName = document.getElementById("studentName").value.trim();
+const fatherName = document.getElementById("fatherName").value.trim();
+const mobile = document.getElementById("mobile").value.trim();
+const studentClass = document.getElementById("studentClass").value;
+const admissionDate = document.getElementById("admissionDate").value;
+  if (!studentName || !fatherName || !mobile || !studentClass || !admissionDate) {
+  message.textContent = "Please fill all student details.";
+  return;
+}
+
+if (!/^[0-9]{10}$/.test(mobile)) {
+  message.textContent = "Enter valid 10-digit mobile number.";
+  return;
+}
 try{
 await createUserWithEmailAndPassword(auth,email,password);
+  if (!email || password.length < 6) {
+  message.textContent = "Enter valid email and password (minimum 6 characters).";
+  return;
+}
 message.textContent="Account created successfully.";
 }catch(e){message.textContent=e.message;}
 };
