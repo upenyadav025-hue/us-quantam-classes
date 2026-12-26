@@ -48,12 +48,19 @@ button{background:#174d87;color:white;border:0;border-radius:7px}
 <h2>Student Dashboard</h2>
 <p>Welcome to US QUANTAM CLASSES!</p>
 
-<button>My Profile</button>
+<button id="myProfile">My Profile</button>
 <button>Study Materials</button>
 <button>Class Notices</button>
 <button>Test Results</button>
 <button>Attendance</button>
 <button>Contact Faculty</button>
+    <div id="profileDetails" class="card" style="display:none;">
+<h3>Student Profile</h3>
+<p id="profileName"></p>
+<p id="profileFather"></p>
+<p id="profileMobile"></p>
+<p id="profileClass"></p>
+</div>
 </section>
 </main>
   
@@ -73,6 +80,22 @@ appId: "1:341403158722:web:28719294f59e802f19135b",
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const message=document.getElementById("message");
+  const myProfile = document.getElementById("myProfile");
+  myProfile.onclick = () => {
+  document.getElementById("profileName").textContent =
+    "Student Name: " + document.getElementById("studentName").value;
+
+  document.getElementById("profileFather").textContent =
+    "Father's Name: " + document.getElementById("fatherName").value;
+
+  document.getElementById("profileMobile").textContent =
+    "Mobile: " + document.getElementById("mobile").value;
+
+  document.getElementById("profileClass").textContent =
+    "Class: " + document.getElementById("studentClass").value;
+
+  document.getElementById("profileDetails").style.display = "block";
+};
 
 function values(){
 return {
